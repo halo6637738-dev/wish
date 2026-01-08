@@ -101,7 +101,7 @@ if 'memory_to_edit' not in st.session_state:
 
 # ----- EDIT PAGE -----
 def page_edit_memory():
-    st.header("✒️ Edit Memory")
+    st.header("✏️ Nurture Your Memory")
     memory = db.get_memory(st.session_state.memory_to_edit)
     
     if memory:
@@ -109,51 +109,51 @@ def page_edit_memory():
             new_title = st.text_input("Memory Title", value=memory[1])
             new_story = st.text_area("Story", value=memory[2], height=250)
             
-            submit_button = st.form_submit_button(label="💾 Save Changes")
+            submit_button = st.form_submit_button(label="💾 Save Nurtured Changes")
 
             if submit_button:
                 if new_title and new_story:
                     db.update_memory(st.session_state.memory_to_edit, new_title, new_story)
-                    st.success("Memory updated successfully!")
+                    st.success("Your memory has been beautifully nurtured!")
                     st.session_state.page = 'view_all'
                     st.session_state.memory_to_edit = None
                     st.rerun()
                 else:
                     st.warning("Title and story cannot be empty.")
     
-    if st.button("Cancel"):
+    if st.button("↩️ Back to Garden"):
         st.session_state.page = 'view_all'
         st.session_state.memory_to_edit = None
         st.rerun()
 
 # ----- VIEW ALL PAGE -----
 def page_view_all_memories():
-    st.title("🛡️ The Memory Kernel")
-    st.write("**System Status:** Online | **Encryption:** Human-to-Human | **Storage:** Infinite")
+    st.title("💖 Tiyasha's Memory Garden 💖")
+    st.write("Welcome to your private space, Tiyasha. Think of this as a special garden where every memory you plant grows and stays safe, just for you.")
     st.markdown("---")
 
     # --- ADD NEW MEMORY FORM ---
-    with st.expander("➕ Add a New Memory", expanded=False):
+    with st.expander("✨ Plant a New Memory ✨", expanded=False):
         with st.form(key="add_form", clear_on_submit=True):
             title = st.text_input("What is this memory called?")
             story = st.text_area("Dump the story here...", height=150)
-            submit_button = st.form_submit_button(label="Anchor to Vault")
+            submit_button = st.form_submit_button(label="🌷 Plant it in the Garden")
 
             if submit_button:
                 if title and story:
                     db.add_memory(title, story)
-                    st.success("Memory anchored successfully!")
+                    st.success("Your beautiful memory has been planted safely!")
                     st.rerun()
                 else:
                     st.warning("Please provide both a title and a story.")
     
     st.markdown("---")
-    st.header("Vault Contents")
+    st.header("Your Garden of Memories")
 
     # --- DISPLAY MEMORIES ---
     all_memories = db.get_all_memories()
     if not all_memories:
-        st.info("The vault is empty. Add a new memory to begin.")
+        st.info("Your garden is empty right now! Start by planting a new memory above.")
     else:
         for memory in all_memories:
             mem_id, mem_title, mem_story, mem_timestamp = memory
@@ -162,17 +162,17 @@ def page_view_all_memories():
                 
                 col1, col2 = st.columns([1, 1])
                 with col1:
-                    if st.button("Edit", key=f"edit_{mem_id}"):
+                    if st.button("✏️ Tend to this Memory", key=f"edit_{mem_id}"):
                         st.session_state.page = 'edit'
                         st.session_state.memory_to_edit = mem_id
                         st.rerun()
                 with col2:
-                    if st.button("Delete", key=f"delete_{mem_id}"):
+                    if st.button("🗑️ Remove this Memory", key=f"delete_{mem_id}"):
                         db.delete_memory(mem_id)
                         st.rerun()
 
     st.markdown("---")
-    st.caption("Built for Tiyasha by Vinay | No KPIs, no logs, just memory preservation.")
+    st.caption("Lovingly crafted for Tiyasha by Vinay | A place where your stories blossom, forever safe and cherished.")
 
 
 # --- MAIN LOGIC ---
