@@ -8,13 +8,26 @@ st.set_page_config(page_title="The Memory Kernel", page_icon="🛡️", layout="
 def load_css():
     st.markdown("""
     <style>
-        /* Core UI styles */
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+        /* --- A More Mature & Elegant Theme by Vinay's Assistant --- */
+
+        /*
+        VINAY'S NOTE FOR THE FUTURE:
+        I've used a subtle gradient for the background to give it a warm, paper-like feel.
+        If you find a beautiful background image you'd like to use instead,
+        you can replace the 'background-image' line below.
+        Just find the image URL and replace the gradient like this:
+        background-image: url('PASTE_YOUR_IMAGE_URL_HERE');
+        */
+
         body {
-            color: #EAEAEA;
-            background-color: #0A0A0A;
+            color: #363636; /* Darker text for better readability on light paper */
+            background-image: linear-gradient(to top, #f3ede2 0%, #f9f6f1 100%);
+            font-family: 'Lora', serif; /* Elegant, book-like font */
         }
         .stApp {
-            background-color: #0A0A0A;
+            background-image: linear-gradient(to top, #f3ede2 0%, #f9f6f1 100%);
         }
         .st-emotion-cache-16txtl3 {
             padding-top: 2rem;
@@ -22,68 +35,68 @@ def load_css():
 
         /* Title and Headers */
         h1, h2, h3 {
-            color: #FFFFFF;
+            color: #363636;
         }
         h1 {
-            font-size: 2.5rem;
-            border-bottom: 2px solid #FFD700; /* Gold accent */
+            font-size: 2.4rem;
+            border-bottom: 1px solid #BEB29A;
             padding-bottom: 0.5rem;
         }
 
         /* Buttons */
         .stButton>button {
-            border: 2px solid #FFD700;
+            border: 1px solid #BEB29A;
             background-color: transparent;
-            color: #FFD700;
+            color: #BEB29A;
             padding: 10px 20px;
             border-radius: 8px;
             font-weight: bold;
             transition: all 0.3s ease;
         }
         .stButton>button:hover {
-            background-color: #FFD700;
-            color: #0A0A0A;
+            background-color: #BEB29A;
+            color: #FFFFFF;
         }
         .stButton>button:focus {
-            box-shadow: 0 0 0 2px #FFD700;
+            box-shadow: 0 0 0 2px #BEB29A;
         }
         /* Specific styling for delete button */
         .stButton [data-testid="stColumn"]:nth-child(2) button {
-            border-color: #FF4B4B;
-            color: #FF4B4B;
+            border-color: #C08081; /* Dusty rose */
+            color: #C08081;
         }
         .stButton [data-testid="stColumn"]:nth-child(2) button:hover {
-            background-color: #FF4B4B;
+            background-color: #C08081;
             color: #FFFFFF;
         }
 
         /* Text inputs and text areas */
         .stTextInput input, .stTextArea textarea {
-            background-color: #1E1E1E;
-            color: #EAEAEA;
-            border: 1px solid #444444;
+            background-color: #FFFFFF;
+            color: #363636;
+            border: 1px solid #DCDCDC;
             border-radius: 8px;
         }
         .stTextInput input:focus, .stTextArea textarea:focus {
-            border-color: #FFD700;
-            box-shadow: 0 0 0 2px #FFD700;
+            border-color: #BEB29A;
+            box-shadow: 0 0 0 1px #BEB29A;
         }
 
         /* Expander for memories */
         .stExpander {
-            border: 1px solid #444444;
+            border: 1px solid #DCDCDC;
             border-radius: 8px;
-            background-color: #1E1E1E;
+            background-color: #FFFFFF;
         }
         .stExpander header {
-            color: #FFFFFF;
+            color: #363636;
             font-weight: bold;
         }
         .stExpander [data-testid="stExpanderDetails"] {
-            background-color: #1E1E1E;
+            background-color: #FFFFFF;
         }
         .st-emotion-cache-p5msec {
-            color: #B0B0B0; /* Timestamp color */
+            color: #999999; /* Softer timestamp color */
         }
     </style>
     """, unsafe_allow_html=True)
